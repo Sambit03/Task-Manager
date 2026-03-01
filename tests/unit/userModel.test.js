@@ -1,12 +1,16 @@
 const bcrypt = require("bcryptjs");
-const User = require("../../src/models/userModel");
-const { mockPool, mockQuery, resetMocks } = require("../helpers/mockPool");
-const { mockUser, mockUserPlain } = require("../helpers/mockData");
 
-// Mock the database pool
-jest.mock("../../src/config/database", () => ({
-  pool: mockPool,
-}));
+// Mock the database pool - must be before importing models
+jest.mock("../../src/config/database", () => {
+  const { mockPool } = require("../helpers/mockPool");
+  return {
+    pool: mockPool,
+  };
+});
+
+const User = require("../../src/models/userModel");
+const { mockQuery, resetMocks } = require("../helpers/mockPool");
+const { mockUser, mockUserPlain } = require("../helpers/mockData");
 
 // Mock bcrypt
 jest.mock("bcryptjs");

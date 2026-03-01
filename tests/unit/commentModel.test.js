@@ -1,11 +1,14 @@
-const Comment = require("../../src/models/commentModel");
-const { mockPool, mockQuery, resetMocks } = require("../helpers/mockPool");
-const { mockComment } = require("../helpers/mockData");
+// Mock the database pool - must be before importing models
+jest.mock("../../src/config/database", () => {
+  const { mockPool } = require("../helpers/mockPool");
+  return {
+    pool: mockPool,
+  };
+});
 
-// Mock the database pool
-jest.mock("../../src/config/database", () => ({
-  pool: mockPool,
-}));
+const Comment = require("../../src/models/commentModel");
+const { mockQuery, resetMocks } = require("../helpers/mockPool");
+const { mockComment } = require("../helpers/mockData");
 
 describe("Comment Model", () => {
   beforeEach(() => {
