@@ -65,6 +65,7 @@ describe("Task Controller", () => {
       req.body = mockTaskInput;
       const error = new Error("Database error");
 
+      Team.isMember.mockResolvedValue(true);
       Task.create.mockRejectedValue(error);
 
       await taskController.createTask(req, res, next);

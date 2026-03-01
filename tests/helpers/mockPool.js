@@ -22,6 +22,9 @@ const resetMocks = () => {
   mockConnect.mockReset();
   mockRelease.mockReset();
   mockOn.mockReset();
+  // Reset and restore the connect mock to return mockClient
+  mockPool.connect.mockReset();
+  mockPool.connect.mockResolvedValue(mockClient);
 };
 
 module.exports = {

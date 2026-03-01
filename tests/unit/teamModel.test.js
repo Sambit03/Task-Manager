@@ -1,3 +1,11 @@
+// Mock the database pool - must be before importing models
+jest.mock("../../src/config/database", () => {
+  const { mockPool } = require("../helpers/mockPool");
+  return {
+    pool: mockPool,
+  };
+});
+
 const Team = require("../../src/models/teamModel");
 const {
   mockPool,
@@ -6,11 +14,6 @@ const {
   resetMocks,
 } = require("../helpers/mockPool");
 const { mockTeam } = require("../helpers/mockData");
-
-// Mock the database pool
-jest.mock("../../src/config/database", () => ({
-  pool: mockPool,
-}));
 
 describe("Team Model", () => {
   beforeEach(() => {
